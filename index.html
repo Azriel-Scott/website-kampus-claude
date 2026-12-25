@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1e293b">
+<title>Universitas Claude | Kampus Masa Depan</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1e293b;
+    --ink-muted: #64748b;
+    --navy: #0f172a;
+    --surface: #ffffff;
+    --surface-soft: #f6f3ef;
+    --cream: #faf8f5;
+    --border: rgba(15, 23, 42, 0.08);
+    --border-strong: rgba(15, 23, 42, 0.14);
+    --accent: #b87d86;
+    --accent-dark: #9c626b;
+    --gold: #c8a265;
+    --accent-soft: rgba(184, 125, 134, 0.12);
+    --sun: linear-gradient(135deg, #fbe8c4 0%, #f1c69c 100%);
+    --sun-glow: rgba(244, 210, 155, 0.55);
+    --window: #fcebc4;
+    --window-glow: rgba(252, 235, 196, 0.7);
+    --building: #2d3c52;
+    --hill: #1f2b3d;
+    --sky: linear-gradient(155deg, #e8eff5 0%, #f1eaf2 48%, #f8ece6 100%);
+    --nav-bg: rgba(250, 248, 245, 0.72);
+    --nav-bg-solid: rgba(250, 248, 245, 0.94);
+    --shadow-sm: 0 8px 24px rgba(15, 23, 42, 0.04);
+    --shadow-md: 0 18px 44px rgba(15, 23, 42, 0.08);
+    --shadow-lg: 0 28px 70px rgba(15, 23, 42, 0.14);
+  }
+
+  [data-bs-theme="dark"] {
+    --ink: #f1f5f9;
+    --ink-muted: #94a3b8;
+    --navy: #0b1120;
+    --surface: #151e2e;
+    --surface-soft: #111827;
+    --cream: #0b1120;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --accent: #d49ba3;
+    --accent-dark: #e2b4ba;
+    --gold: #dfc089;
+    --accent-soft: rgba(212, 155, 163, 0.15);
+    --sun: linear-gradient(135deg, #f7dfad 0%, #d9a77e 100%);
+    --sun-glow: rgba(245, 212, 148, 0.35);
+    --window: #ffe39e;
+    --window-glow: rgba(255, 227, 158, 0.85);
+    --building: #0f172a;
+    --hill: #090e1a;
+    --sky: linear-gradient(155deg, #0d1628 0%, #1e2238 52%, #33293a 100%);
+    --nav-bg: rgba(11, 17, 32, 0.62);
+    --nav-bg-solid: rgba(11, 17, 32, 0.92);
+    --shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 18px 44px rgba(0, 0, 0, 0.38);
+    --shadow-lg: 0 28px 70px rgba(0, 0, 0, 0.55);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    color: var(--ink);
+    background: var(--cream);
+    line-height: 1.7;
+    overflow-x: hidden;
+    transition: background-color 0.45s ease, color 0.45s ease;
+  }
+
+  h1, h2, h3, .angka {
+    font-weight: 800;
+    letter-spacing: -0.035em;
+  }
+  .serif-accent {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-weight: 600;
+    color: var(--accent-dark);
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-dark);
+    margin-bottom: 0.85rem;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 24px;
+    height: 1.5px;
+    background: var(--gold);
+    display: inline-block;
+  }
+  section { scroll-margin-top: 90px; }
+
+  /* Navbar Glassmorphism */
+  .navbar-custom {
+    background: var(--nav-bg);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+    padding: 0.9rem 0;
+    transition: background 0.35s ease, box-shadow 0.35s ease, padding 0.35s ease;
+  }
+  .navbar-custom.scrolled {
+    background: var(--nav-bg-solid);
+    box-shadow: var(--shadow-sm);
+    padding: 0.65rem 0;
+  }
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--navy), #334155);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18);
+    transition: transform 0.3s ease;
+  }
+  [data-bs-theme="dark"] .brand-mark {
+    background: linear-gradient(135deg, #27354f, #111827);
+    border: 1px solid var(--border-strong);
+  }
+  .navbar-brand:hover .brand-mark { transform: translateY(-1px) scale(1.04); }
+  .navbar-brand {
+    color: var(--ink) !important;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    font-size: 1.08rem;
+  }
+  .nav-link-custom {
+    color: var(--ink-muted) !important;
+    font-weight: 600;
+    font-size: 0.92rem;
+    padding: 0.5rem 0.95rem !important;
+    border-radius: 999px;
+    transition: color 0.25s ease, background 0.25s ease;
+  }
+  .nav-link-custom:hover {
+    color: var(--ink) !important;
+    background: var(--accent-soft);
+  }
+  .navbar-toggler {
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 0.45rem 0.6rem;
+    color: var(--ink);
+  }
+
+  /* Buttons */
+  .btn-jingga {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+    border: 0;
+    color: #fff;
+    font-weight: 700;
+    border-radius: 999px;
+    padding: 0.72rem 1.5rem;
+    box-shadow: 0 10px 26px rgba(184, 125, 134, 0.32);
+    transition: transform 0.25s cubic-bezier(.22,1,.36,1), box-shadow 0.25s ease, filter 0.25s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+  .btn-jingga:hover, .btn-jingga:focus {
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px rgba(184, 125, 134, 0.45);
+    filter: brightness(1.04);
+  }
+  .btn-ghost {
+    background: rgba(255, 255, 255, 0.55);
+    border: 1px solid var(--border-strong);
+    color: var(--ink);
+    font-weight: 600;
+    border-radius: 999px;
+    padding: 0.72rem 1.45rem;
+    backdrop-filter: blur(8px);
+    transition: all 0.25s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+  [data-bs-theme="dark"] .btn-ghost {
+    background: rgba(255, 255, 255, 0.06);
+  }
+  .btn-ghost:hover {
+    background: var(--surface);
+    color: var(--ink);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+  }
+  .btn-tema {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+  }
+  .btn-tema:hover {
+    border-color: var(--accent);
+    transform: rotate(12deg) scale(1.05);
+  }
+
+  /* Hero Section */
+  .hero {
+    background: var(--sky);
+    min-height: 82vh;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    isolation: isolate;
+    transition: background 0.5s ease;
+  }
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: -1;
+    filter: blur(60px);
+    opacity: 0.55;
+    animation: floatOrb 12s ease-in-out infinite alternate;
+  }
+  .hero-orb-1 {
+    width: 420px; height: 420px;
+    top: -120px; left: -100px;
+    background: rgba(200, 162, 101, 0.28);
+  }
+  .hero-orb-2 {
+    width: 380px; height: 380px;
+    top: 10%; right: -80px;
+    background: rgba(184, 125, 134, 0.26);
+    animation-delay: -5s;
+  }
+  @keyframes floatOrb {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(28px, 18px) scale(1.08); }
+  }
+  .hero-ring {
+    position: absolute;
+    width: 560px; height: 560px;
+    right: -140px; top: -210px;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 50%;
+    box-shadow: 0 0 0 42px rgba(255, 255, 255, 0.14), 0 0 0 92px rgba(255, 255, 255, 0.08);
+    pointer-events: none;
+    z-index: -1;
+  }
+  [data-bs-theme="dark"] .hero-ring {
+    border-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 0 42px rgba(255, 255, 255, 0.03), 0 0 0 92px rgba(255, 255, 255, 0.015);
+  }
+  .hero .isi {
+    position: relative;
+    z-index: 2;
+    padding-top: clamp(4.5rem, 10vw, 7.5rem);
+    padding-bottom: 1.5rem;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.42rem 0.95rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid var(--border-strong);
+    backdrop-filter: blur(10px);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+    box-shadow: var(--shadow-sm);
+  }
+  [data-bs-theme="dark"] .hero-badge {
+    background: rgba(255, 255, 255, 0.08);
+  }
+  .pulse-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 0 rgba(184, 125, 134, 0.6);
+    animation: pulseDot 2s infinite;
+  }
+  @keyframes pulseDot {
+    70% { box-shadow: 0 0 0 9px rgba(184, 125, 134, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(184, 125, 134, 0); }
+  }
+  .hero h1 {
+    font-size: clamp(2.65rem, 6.4vw, 5rem);
+    line-height: 1.07;
+    max-width: 860px;
+    color: var(--ink);
+  }
+  .hero p {
+    color: var(--ink-muted);
+    max-width: 560px;
+  }
+  .surya {
+    position: absolute;
+    right: 14%;
+    bottom: 22%;
+    width: clamp(100px, 16vw, 195px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--sun);
+    box-shadow: 0 0 90px 28px var(--sun-glow);
+    animation: terbit 2s cubic-bezier(.16,1,.3,1) both;
+    z-index: -1;
+    will-change: transform;
+  }
+  @keyframes terbit {
+    from { transform: translateY(140px) scale(0.92); opacity: 0; }
+    to { transform: translateY(0) scale(1); opacity: 1; }
+  }
+  .hero-svg-wrap {
+    position: relative;
+    width: 100%;
+    line-height: 0;
+    will-change: transform;
+  }
+  .hero svg {
+    width: 100%;
+    height: clamp(180px, 33vh, 320px);
+    display: block;
+  }
+  #siluet-gedung { fill: var(--building); transition: fill 0.45s ease; }
+  #siluet-bukit { fill: var(--hill); transition: fill 0.45s ease; }
+  #jendela {
+    fill: var(--window);
+    transition: fill 0.45s ease, filter 0.45s ease;
+    filter: drop-shadow(0 0 5px var(--window-glow));
+  }
+  [data-bs-theme="dark"] #jendela {
+    filter: drop-shadow(0 0 8px var(--window-glow));
+  }
+
+  /* Floating Stats Bar */
+  .stats-wrap {
+    position: relative;
+    z-index: 5;
+    margin-top: -3.2rem;
+  }
+  .stats-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 1.5rem;
+    box-shadow: var(--shadow-md);
+    padding: 0.75rem;
+    backdrop-filter: blur(12px);
+  }
+  .stat-item {
+    padding: 1.35rem 1rem;
+    position: relative;
+  }
+  .stat-item:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    right: 0; top: 22%; bottom: 22%;
+    width: 1px;
+    background: var(--border-strong);
+  }
+  .angka {
+    font-size: clamp(1.9rem, 3.8vw, 2.85rem);
+    color: var(--ink);
+    line-height: 1.1;
+    margin-bottom: 0.35rem;
+  }
+  .stat-label {
+    font-size: 0.86rem;
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+
+  /* Filter Pills */
+  .filter-bar {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding: 0.38rem;
+    border-radius: 999px;
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+  }
+  .filter-bar .nav-link {
+    color: var(--ink-muted) !important;
+    font-weight: 600;
+    font-size: 0.88rem;
+    border-radius: 999px;
+    padding: 0.52rem 1.15rem;
+    border: 0;
+    background: transparent;
+    transition: all 0.25s ease;
+  }
+  .filter-bar .nav-link:hover { color: var(--ink) !important; }
+  .filter-bar .nav-link.active {
+    background: var(--navy);
+    color: #fff !important;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.2);
+  }
+  [data-bs-theme="dark"] .filter-bar .nav-link.active {
+    background: var(--accent);
+    color: #0b1120 !important;
+  }
+
+  /* Prodi Cards */
+  .prodi {
+    position: relative;
+    border: 1px solid var(--border);
+    border-radius: 1.35rem;
+    background: var(--surface);
+    color: var(--ink);
+    min-height: 245px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.35s cubic-bezier(.22,1,.36,1), box-shadow 0.35s ease, border-color 0.35s ease;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .prodi::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(360px circle at 100% 0%, var(--accent-soft), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+  }
+  .prodi:hover {
+    transform: translateY(-7px);
+    border-color: var(--accent);
+    box-shadow: var(--shadow-md);
+  }
+  .prodi:hover::before { opacity: 1; }
+  .prodi-icon {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+  }
+  .prodi:hover .prodi-icon {
+    transform: scale(1.06);
+    background: var(--accent);
+    color: #fff;
+  }
+  .prodi-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    background: var(--surface-soft);
+    color: var(--ink-muted);
+    border: 1px solid var(--border);
+  }
+  .prodi-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+  .prodi-desc {
+    color: var(--ink-muted);
+    font-size: 0.94rem;
+    line-height: 1.6;
+  }
+  .prodi-arrow {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--border-strong);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink);
+    transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  }
+  .prodi:hover .prodi-arrow {
+    transform: translateX(4px);
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #fff;
+  }
+  [data-bs-theme="dark"] .prodi:hover .prodi-arrow {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #0b1120;
+  }
+
+  /* Berita Carousel */
+  .berita-carousel {
+    border-radius: 1.5rem;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border);
+  }
+  .berita {
+    min-height: 360px;
+    position: relative;
+    padding: 2.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    color: #fff;
+  }
+  .berita::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.08) 0%, rgba(15, 23, 42, 0.72) 100%);
+    pointer-events: none;
+  }
+  .berita-content {
+    position: relative;
+    z-index: 2;
+    max-width: 520px;
+  }
+  .berita-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(8px);
+    margin-bottom: 0.9rem;
+  }
+  .carousel-control-prev, .carousel-control-next {
+    width: 44px; height: 44px;
+    top: 1.25rem;
+    bottom: auto;
+    border-radius: 50%;
+    background: rgba(15, 23, 42, 0.35);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    opacity: 0.9;
+    transition: background 0.25s ease, transform 0.25s ease;
+  }
+  .carousel-control-prev { left: auto; right: 4.5rem; }
+  .carousel-control-next { right: 1.25rem; }
+  .carousel-control-prev:hover, .carousel-control-next:hover {
+    background: rgba(15, 23, 42, 0.65);
+    transform: scale(1.06);
+  }
+
+  /* Agenda Accordion */
+  .agenda-list .accordion-item {
+    border: 1px solid var(--border);
+    border-radius: 1rem !important;
+    background: var(--surface);
+    margin-bottom: 0.85rem;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  .agenda-list .accordion-item:has(.accordion-button:not(.collapsed)) {
+    border-color: var(--accent);
+    box-shadow: var(--shadow-md);
+  }
+  .agenda-list .accordion-button {
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 700;
+    padding: 1.15rem 1.25rem;
+    box-shadow: none !important;
+  }
+  .agenda-list .accordion-button:not(.collapsed) {
+    background: var(--accent-soft);
+    color: var(--ink);
+  }
+  .agenda-date {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent-dark);
+    margin-bottom: 0.15rem;
+  }
+  .agenda-list .accordion-body {
+    color: var(--ink-muted);
+    font-size: 0.94rem;
+    padding: 1rem 1.25rem 1.25rem;
+  }
+
+  /* Footer */
+  .pmb-footer {
+    background: var(--navy);
+    color: rgba(255, 255, 255, 0.75);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.9rem;
+  }
+
+  /* Modal & Form */
+  .modal-backdrop.show { backdrop-filter: blur(6px); opacity: 0.45; }
+  .modal-content {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 1.5rem;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+  }
+  .modal-header {
+    background: var(--surface-soft);
+    border-bottom: 1px solid var(--border);
+    padding: 1.25rem 1.5rem;
+  }
+  .modal-title { color: var(--ink); font-weight: 800; letter-spacing: -0.02em; }
+  .form-label { font-weight: 600; font-size: 0.88rem; color: var(--ink); }
+  .form-control, .form-select {
+    background: var(--cream);
+    border: 1px solid var(--border-strong);
+    color: var(--ink);
+    border-radius: 0.85rem;
+    padding: 0.75rem 1rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .form-control:focus, .form-select:focus {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 0.22rem rgba(184, 125, 134, 0.2);
+  }
+  .toast {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--border-strong);
+    border-radius: 1rem;
+    box-shadow: var(--shadow-lg);
+  }
+
+  /* Scroll Reveal & Card Stagger */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.75s cubic-bezier(.16,1,.3,1), transform 0.75s cubic-bezier(.16,1,.3,1);
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .card-enter {
+    animation: cardFadeUp 0.55s cubic-bezier(.16,1,.3,1) both;
+  }
+  @keyframes cardFadeUp {
+    from { opacity: 0; transform: translateY(20px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  @media (max-width: 767px) {
+    .hero { min-height: 76vh; }
+    .hero .isi { padding-top: 3.5rem; }
+    .stats-wrap { margin-top: -1.75rem; }
+    .stat-item:nth-child(2)::after { display: none; }
+    .stat-item:nth-child(1), .stat-item:nth-child(2) {
+      border-bottom: 1px solid var(--border);
+    }
+    .filter-bar { border-radius: 1.25rem; width: 100%; justify-content: center; }
+    .berita { min-height: 300px; padding: 1.75rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg sticky-top navbar-custom" id="navbar">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M12 3L21 8.5L12 14L3 8.5L12 3Z" stroke="#f5dfb4" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M6.5 11.5V16.5C6.5 16.5 8.8 19 12 19C15.2 19 17.5 16.5 17.5 16.5V11.5" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span>Universitas Claude</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Buka menu">
+      <i data-lucide="menu" width="20" height="20"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto me-lg-3 my-3 my-lg-0 gap-1">
+        <li><a class="nav-link nav-link-custom" href="#program">Program studi</a></li>
+        <li><a class="nav-link nav-link-custom" href="#kabar">Berita &amp; agenda</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-2">
+        <button id="tombolTema" type="button" class="btn-tema" aria-label="Ganti tema"></button>
+        <button class="btn btn-jingga btn-sm px-3 py-2" data-bs-toggle="modal" data-bs-target="#daftar">
+          <span>Daftar</span>
+          <i data-lucide="arrow-up-right" width="15" height="15"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="hero">
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-ring"></div>
+  <div class="surya" id="surya"></div>
+
+  <div class="container isi">
+    <div class="hero-badge">
+      <span class="pulse-dot"></span>
+      <span>PMB Gelombang 1 &middot; Ditutup dalam <strong id="sisa"></strong> hari</span>
+    </div>
+    <h1 class="mb-3">Terbitkan <span class="serif-accent">masa depanmu</span> di Claude</h1>
+    <p class="fs-5 mb-4">Kampus masa depan yang memadukan kedalaman akademik, teknologi modern, dan karakter kepemimpinan global.</p>
+    <div class="d-flex flex-wrap gap-2">
+      <button class="btn btn-jingga btn-lg" data-bs-toggle="modal" data-bs-target="#daftar">
+        <span>Daftar sekarang</span>
+        <i data-lucide="arrow-right" width="18" height="18"></i>
+      </button>
+      <a class="btn btn-ghost btn-lg" href="#program">
+        <span>Lihat program studi</span>
+        <i data-lucide="compass" width="18" height="18"></i>
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-svg-wrap" id="gedungWrap">
+    <svg viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <g id="siluet-gedung">
+        <path d="M180 170h260v120H180zM760 170h260v120H760zM440 110h320v180H440zM420 115 600 40l180 75zM597 5h5v40h-5z"/>
+      </g>
+      <path d="M601 6h36l-10 10 10 10h-36Z" fill="#c18b91"/>
+      <g id="jendela"></g>
+      <path id="siluet-bukit" d="M0 270Q150 230 300 265T600 260T900 265T1200 245V300H0Z"/>
+    </svg>
+  </div>
+</header>
+
+<main>
+  <!-- Floating Statistics Bar -->
+  <div class="container stats-wrap reveal">
+    <div class="stats-card">
+      <div class="row g-0 text-center">
+        <div class="col-6 col-md-3 stat-item">
+          <div class="angka" data-n="4500" data-s="+">0</div>
+          <div class="stat-label">Mahasiswa aktif</div>
+        </div>
+        <div class="col-6 col-md-3 stat-item">
+          <div class="angka" data-n="6">0</div>
+          <div class="stat-label">Program studi</div>
+        </div>
+        <div class="col-6 col-md-3 stat-item">
+          <div class="angka" data-n="180">0</div>
+          <div class="stat-label">Dosen</div>
+        </div>
+        <div class="col-6 col-md-3 stat-item">
+          <div class="angka" data-n="92" data-s="%">0</div>
+          <div class="stat-label">Lulusan terserap kerja</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Program Studi -->
+  <section id="program" class="container py-5 mt-4">
+    <div class="row align-items-end g-3 mb-4 reveal">
+      <div class="col-lg-6">
+        <span class="eyebrow">Akademik Unggulan</span>
+        <h2 class="mb-0 display-6">Pilih program studimu</h2>
+      </div>
+      <div class="col-lg-6 text-lg-end">
+        <div class="filter-bar" id="filter" role="tablist" aria-label="Filter program studi">
+          <button class="nav-link active" data-f="semua">Semua</button>
+          <button class="nav-link" data-f="tek">Teknologi</button>
+          <button class="nav-link" data-f="eko">Ekonomi</button>
+          <button class="nav-link" data-f="sos">Sosial dan bahasa</button>
+        </div>
+      </div>
+    </div>
+    <div class="row g-4" id="kartu"></div>
+  </section>
+
+  <!-- Berita & Agenda -->
+  <section id="kabar" class="container py-5 mb-4">
+    <div class="row g-5">
+      <div class="col-lg-7 reveal">
+        <span class="eyebrow">Sorotan Kampus</span>
+        <h2 class="mb-4">Berita kampus</h2>
+        <div id="geser" class="carousel slide berita-carousel" data-bs-ride="carousel">
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <div class="berita" style="background:linear-gradient(135deg,#3b4c63,#7c6d82)">
+                <div class="berita-content">
+                  <span class="berita-tag"><i data-lucide="award" width="13" height="13"></i> Prestasi</span>
+                  <h3 class="h2 mb-2">Tim mahasiswa juara lomba aplikasi nasional</h3>
+                  <p class="mb-0 text-white-50">Aplikasi pengelolaan sampah karya mereka meraih peringkat pertama.</p>
+                </div>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <div class="berita" style="background:linear-gradient(135deg,#7d5a5f,#b68b86)">
+                <div class="berita-content">
+                  <span class="berita-tag"><i data-lucide="cpu" width="13" height="13"></i> Fasilitas</span>
+                  <h3 class="h2 mb-2">Laboratorium komputer baru dibuka</h3>
+                  <p class="mb-0 text-white-50">Ruang praktik untuk web, jaringan, dan data.</p>
+                </div>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <div class="berita" style="background:linear-gradient(135deg,#435d56,#7c968b)">
+                <div class="berita-content">
+                  <span class="berita-tag"><i data-lucide="users" width="13" height="13"></i> Pengabdian</span>
+                  <h3 class="h2 mb-2">Pengabdian di desa binaan</h3>
+                  <p class="mb-0 text-white-50">Dosen dan mahasiswa melatih pemasaran digital bagi UMKM.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#geser" data-bs-slide="prev" aria-label="Sebelumnya">
+            <i data-lucide="chevron-left" width="20" height="20"></i>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#geser" data-bs-slide="next" aria-label="Berikutnya">
+            <i data-lucide="chevron-right" width="20" height="20"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="col-lg-5 reveal">
+        <span class="eyebrow">Kalender Terdekat</span>
+        <h2 class="mb-4">Agenda</h2>
+        <div class="accordion agenda-list" id="agenda">
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#a1">
+                <div>
+                  <span class="agenda-date">15 Januari 2027</span>
+                  <div>Open house</div>
+                </div>
+              </button>
+            </h3>
+            <div id="a1" class="accordion-collapse collapse show" data-bs-parent="#agenda">
+              <div class="accordion-body">Tur kampus, konsultasi prodi, dan demo karya mahasiswa.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a2">
+                <div>
+                  <span class="agenda-date">20 Februari 2027</span>
+                  <div>Seminar teknologi</div>
+                </div>
+              </button>
+            </h3>
+            <div id="a2" class="accordion-collapse collapse" data-bs-parent="#agenda">
+              <div class="accordion-body">Membahas kecerdasan buatan untuk usaha kecil.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a3">
+                <div>
+                  <span class="agenda-date">31 Maret 2027</span>
+                  <div>Gelombang 1 ditutup</div>
+                </div>
+              </button>
+            </h3>
+            <div id="a3" class="accordion-collapse collapse" data-bs-parent="#agenda">
+              <div class="accordion-body">Lengkapi berkas pendaftaran sebelum tanggal ini.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pmb-footer text-center py-4">
+  <div class="container">Contoh desain. Nama kampus, angka, dan berita bersifat fiktif.</div>
+</footer>
+
+<!-- Modal Info Prodi -->
+<div class="modal fade" id="info" tabindex="-1" aria-labelledby="namaProdi" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title fs-5" id="namaProdi"></h3>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+      </div>
+      <div class="modal-body p-4" id="prospek"></div>
+      <div class="modal-footer border-0 pt-0 px-4 pb-4">
+        <button class="btn btn-jingga w-100" data-bs-toggle="modal" data-bs-target="#daftar">
+          <span>Daftar di prodi ini</span>
+          <i data-lucide="arrow-right" width="16" height="16"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Pendaftaran -->
+<div class="modal fade" id="daftar" tabindex="-1" aria-labelledby="judulDaftar" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <form class="modal-content" id="formDaftar" novalidate>
+      <div class="modal-header">
+        <h3 class="modal-title fs-5" id="judulDaftar">Pendaftaran mahasiswa baru</h3>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+      </div>
+      <div class="modal-body p-4">
+        <div class="mb-3">
+          <label class="form-label" for="nama">Nama lengkap</label>
+          <input class="form-control" id="nama" placeholder="Masukkan nama lengkap" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="email">Email</label>
+          <input class="form-control" id="email" type="email" placeholder="nama@email.com" required>
+        </div>
+        <div>
+          <label class="form-label" for="pilih">Program studi</label>
+          <select class="form-select" id="pilih" required></select>
+        </div>
+      </div>
+      <div class="modal-footer border-0 pt-0 px-4 pb-4">
+        <button class="btn btn-jingga w-100">
+          <span>Kirim pendaftaran</span>
+          <i data-lucide="send" width="16" height="16"></i>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Toast Notifikasi -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+  <div class="toast align-items-center" id="toast" role="status">
+    <div class="d-flex">
+      <div class="toast-body d-flex align-items-center gap-2">
+        <i data-lucide="check-circle-2" width="18" height="18" style="color: var(--accent-dark);"></i>
+        <span>Formulir sudah lengkap. Ini simulasi, data belum dikirim.</span>
+      </div>
+      <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Tutup"></button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+const $ = id => document.getElementById(id);
+
+// Data program studi: [kelompok, label kategori, ikon Lucide, nama, deskripsi, prospek]
+const prodi = [
+  ['tek', 'Teknologi', 'laptop', 'Sistem Informasi', 'Menghubungkan kebutuhan bisnis dengan teknologi.', 'Analis sistem, konsultan TI, analis data'],
+  ['tek', 'Teknologi', 'bot', 'Teknik Informatika', 'Membangun perangkat lunak dan sistem cerdas.', 'Programmer, pengembang web, insinyur AI'],
+  ['eko', 'Ekonomi', 'trending-up', 'Manajemen', 'Belajar memimpin usaha dan mengambil keputusan.', 'Manajer, wirausaha, pemasar digital'],
+  ['eko', 'Ekonomi', 'receipt-text', 'Akuntansi', 'Mengelola dan memeriksa laporan keuangan.', 'Akuntan, auditor, analis keuangan'],
+  ['sos', 'Sosial', 'mic', 'Ilmu Komunikasi', 'Menyampaikan pesan lewat berbagai media.', 'Humas, jurnalis, kreator konten'],
+  ['sos', 'Bahasa', 'languages', 'Pendidikan Bahasa Inggris', 'Menjadi pengajar bahasa yang kreatif.', 'Guru, penerjemah, pengembang materi ajar']
+];
+
+function renderIcons() {
+  if (window.lucide) {
+    window.lucide.createIcons({ attrs: { 'stroke-width': 1.65 } });
+  }
+}
+
+// Render kartu program studi dengan stagger animation
+function tampil(f) {
+  const daftar = prodi.map((p, i) => ({ p, i })).filter(({ p }) => f === 'semua' || p[0] === f);
+  $('kartu').innerHTML = daftar.map(({ p, i }, idx) => `
+    <div class="col-sm-6 col-lg-4 card-enter" style="animation-delay:${idx * 65}ms">
+      <button type="button" class="card prodi h-100 w-100 text-start p-4" data-i="${i}" data-bs-toggle="modal" data-bs-target="#info">
+        <div class="w-100">
+          <div class="d-flex justify-content-between align-items-start mb-4">
+            <span class="prodi-icon"><i data-lucide="${p[2]}" width="24" height="24"></i></span>
+            <span class="prodi-badge">${p[1]}</span>
+          </div>
+          <span class="prodi-title d-block mb-2">${p[3]}</span>
+          <span class="prodi-desc d-block">${p[4]}</span>
+        </div>
+        <div class="d-flex justify-content-between align-items-center w-100 mt-4 pt-2">
+          <span class="small fw-semibold" style="color:var(--accent-dark)">Lihat prospek karier</span>
+          <span class="prodi-arrow"><i data-lucide="arrow-right" width="15" height="15"></i></span>
+        </div>
+      </button>
+    </div>`).join('');
+  renderIcons();
+}
+
+$('filter').onclick = e => {
+  const tombol = e.target.closest('[data-f]');
+  if (!tombol) return;
+  for (const b of $('filter').children) b.classList.toggle('active', b === tombol);
+  tampil(tombol.dataset.f);
+};
+
+$('kartu').onclick = e => {
+  const kartu = e.target.closest('[data-i]');
+  if (!kartu) return;
+  const p = prodi[kartu.dataset.i];
+  $('namaProdi').textContent = p[3];
+  $('prospek').innerHTML = `<p class="text-body-secondary mb-2">${p[4]}</p><p class="mb-0"><strong>Prospek karier:</strong> ${p[5]}.</p>`;
+  $('pilih').value = p[3];
+};
+
+$('pilih').innerHTML = '<option value="">Pilih program studi</option>' + prodi.map(p => `<option>${p[3]}</option>`).join('');
+
+// Jendela gedung SVG
+let jendela = '';
+[[200,190,7,2,34], [780,190,7,2,34], [465,135,8,3,37]].forEach(([x, y, kolom, baris, jarak]) => {
+  for (let i = 0; i < kolom; i++)
+    for (let j = 0; j < baris; j++)
+      jendela += `<rect x="${x + i * jarak}" y="${y + j * 36}" width="16" height="22" rx="8"/>`;
+});
+$('jendela').innerHTML = jendela;
+
+// Hitung mundur pendaftaran
+$('sisa').textContent = Math.max(0, Math.ceil((new Date('2027-03-31T23:59:59') - Date.now()) / 86400000));
+
+// Animasi count-up angka statistik saat terlihat di layar
+const amatiAngka = new IntersectionObserver(daftar => daftar.forEach(d => {
+  if (!d.isIntersecting) return;
+  amatiAngka.unobserve(d.target);
+  const el = d.target, mulai = performance.now();
+  const jalan = t => {
+    const p = Math.max(0, Math.min((t - mulai) / 1400, 1));
+    const ease = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.round(el.dataset.n * ease).toLocaleString('id-ID') + (el.dataset.s || '');
+    if (p < 1) requestAnimationFrame(jalan);
+  };
+  requestAnimationFrame(jalan);
+}), { threshold: 0.3 });
+document.querySelectorAll('[data-n]').forEach(el => amatiAngka.observe(el));
+
+// Scroll Reveal Observer
+const amatiReveal = new IntersectionObserver(entries => entries.forEach(entry => {
+  if (entry.isIntersecting) {
+    entry.target.classList.add('is-visible');
+    amatiReveal.unobserve(entry.target);
+  }
+}), { threshold: 0.14 });
+document.querySelectorAll('.reveal').forEach(el => amatiReveal.observe(el));
+
+// Navbar scroll state & subtle parallax hero
+const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+window.addEventListener('scroll', () => {
+  $('navbar').classList.toggle('scrolled', window.scrollY > 24);
+  if (!prefersReduced && window.scrollY < window.innerHeight) {
+    $('surya').style.transform = `translateY(${window.scrollY * 0.18}px)`;
+    $('gedungWrap').style.transform = `translateY(${window.scrollY * 0.08}px)`;
+  }
+}, { passive: true });
+
+if (!prefersReduced) {
+  $('hero').addEventListener('mousemove', e => {
+    const x = (e.clientX / window.innerWidth - 0.5) * 14;
+    const y = (e.clientY / window.innerHeight - 0.5) * 10;
+    $('surya').style.transform = `translate(${x * 1.1}px, ${y * 1.1}px)`;
+  });
+}
+
+// Formulir pendaftaran
+$('formDaftar').onsubmit = e => {
+  e.preventDefault();
+  const form = e.target;
+  if (!form.checkValidity()) { form.classList.add('was-validated'); return; }
+  bootstrap.Modal.getInstance($('daftar')).hide();
+  form.reset();
+  form.classList.remove('was-validated');
+  bootstrap.Toast.getOrCreateInstance($('toast')).show();
+};
+
+// Mode pagi / malam dengan Lucide Icon
+function aturTema(mode) {
+  document.documentElement.dataset.bsTheme = mode;
+  $('tombolTema').setAttribute('aria-label', mode === 'dark' ? 'Beralih ke mode pagi' : 'Beralih ke mode malam');
+  $('tombolTema').innerHTML = `<i data-lucide="${mode === 'dark' ? 'sun' : 'moon'}" width="18" height="18"></i>`;
+  renderIcons();
+}
+$('tombolTema').onclick = () => aturTema(document.documentElement.dataset.bsTheme === 'dark' ? 'light' : 'dark');
+
+aturTema('light');
+tampil('semua');
+</script>
+</body>
+</html>
